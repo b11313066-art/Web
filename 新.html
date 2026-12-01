@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>垂直功能鍵選單</title>
+    <!-- 引入 Font Awesome 圖標庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 垂直功能鍵容器 */
+        .vertical-menu {
+            display: flex;
+            flex-direction: column;
+            width: 70px;
+            background-color: #1e1e24;
+            border-radius: 16px;
+            padding: 8px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* 單個功能鍵樣式（微調上下間距以容納 7 個按鈕） */
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #a0a0a5;
+            text-decoration: none;
+            padding: 11px 0;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* 圖標尺寸 */
+        .menu-item i {
+            font-size: 18px;
+            margin-bottom: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        /* 滑鼠懸停與選中效果 */
+        .menu-item:hover, .menu-item.active {
+            color: #ffffff;
+        }
+
+        .menu-item:hover i {
+            transform: scale(1.15);
+        }
+
+        /* 左側亮條裝飾 */
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background-color: #3b82f6; /* 科技藍 */
+            border-radius: 0 4px 4px 0;
+            transition: height 0.3s ease;
+        }
+
+        .menu-item:hover::before, .menu-item.active::before {
+            height: 60%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 垂直功能鍵結構 -->
+    <div class="vertical-menu">
+        <a class="menu-item active" href="content.html#home" target="contentFrame" onclick="setActive(this)">
+            <i class="fa-solid fa-house"></i>
+            <span>首頁</span>
+        </a>
+        <a class="menu-item" href="content.html#guide" target="contentFrame" onclick="setActive(this)">
+            <i class="fa-solid fa-book-open"></i>
+            <span>攻略</span>
+        </a>
+        <a class="menu-item" href="content.html#gear" target="contentFrame" onclick="setActive(this)">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>裝備</span>
+        </a>
+        <a class="menu-item" href="content.html#shop" target="contentFrame" onclick="setActive(this)">
+            <i class="fa-solid fa-store"></i>
+            <span>商城</span>
+        </a>
+        <a class="menu-item" href="content.html#quest" target="contentFrame" onclick="setActive(this)">
+            <i class="fa-solid fa-handshake"></i>
+            <span>委託</span>
+        </a>
+        <a class="menu-item" href="content.html#exam" target="contentFrame" onclick="setActive(this)">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>期中考</span>
+        </a>
+        <!-- 新增的課表按鈕：點擊後開啟新分頁連至你的 NotebookLM 頁面 -->
+        <a class="menu-item" href="https://notebook.google.com/notebook/3945be12-0c8d-47a9-aa0d-9852a3d3d5af" target="_blank" onclick="setActive(this)">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>課表</span>
+        </a>
+    </div>
+
+    <script>
+        // 點擊按鈕時切換 active 樣式
+        function setActive(element) {
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
